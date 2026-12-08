@@ -5,7 +5,7 @@ public class GameStateManager : MonoBehaviour
 {
 
     public GameObject prefab;
-
+    public GameObject YouWin;
     public int howMany;
 
 
@@ -40,11 +40,9 @@ public class GameStateManager : MonoBehaviour
 
             am = tmpAsteroid.GetComponent<AsteroidMove>();
 
+            am.mx = Random.Range(-20, 20);
 
-
-            am.mx = Random.Range(-30, 30);
-
-            am.my = Random.Range(-30, 30);
+            am.my = Random.Range(-20, 20);
 
             am.rotz = Random.Range(-15, 15);
 
@@ -52,16 +50,5 @@ public class GameStateManager : MonoBehaviour
 
     }
 
-
-
-    // Update is called once per frame 
-
-    void Update()
-
-    {
-
-
-
-    }
 
 }

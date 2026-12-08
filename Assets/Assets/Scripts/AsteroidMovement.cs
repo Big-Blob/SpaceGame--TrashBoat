@@ -4,6 +4,7 @@ using Vector3 = UnityEngine.Vector3;
 
 public class AsteroidMove : MonoBehaviour
 {
+    public int instanceCount;
     public int rotz;
     public int mx, my;
     public Rigidbody2D myRigid;
@@ -13,8 +14,6 @@ public class AsteroidMove : MonoBehaviour
     {
         myRigid = this.GetComponent<Rigidbody2D>();
 
-
-
         myRigid.AddForce(Vector3.up * my);
 
         myRigid.AddForce(Vector3.right * mx);
@@ -22,9 +21,13 @@ public class AsteroidMove : MonoBehaviour
         myRigid.AddTorque(rotz);
     }
 
-    // Update is called once per frame 
-    void Update()
+    void Awake() { instanceCount++; }
+    void OnDestroy() { instanceCount--; }
+
+    private void OnCollisionEnter2D(Collision2D collision)
     {
+        if(collision.gameObject.CompareTag("Projectile"))
+        Destroy(gameObject);
 
     }
 }

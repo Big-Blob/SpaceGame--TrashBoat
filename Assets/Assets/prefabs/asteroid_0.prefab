@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 9110328578908508834}
   m_Layer: 0
   m_Name: asteroid_0
-  m_TagString: Untagged
+  m_TagString: Asteroid
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -29,8 +29,8 @@ Transform:
   m_GameObject: {fileID: 5281708317554449058}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.5684, y: -1.3, z: 0}
-  m_LocalScale: {x: 0.42724, y: 0.42724, z: 0.42724}
+  m_LocalPosition: {x: -1.0760571, y: -10.120372, z: 0}
+  m_LocalScale: {x: 0.46147257, y: 0.46147257, z: 0.46147257}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 8149009158662877648, guid: 1a1a403433d2a664ea395d8689328604, type: 3}
+  m_Sprite: {fileID: 2433294883196242628, guid: 29b9c666180dcd84e8e06faed3b14f5f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -106,6 +106,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81fc04c660f56594594cb7c740e14ace, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AsteroidMovement
+  instanceCount: 0
+  rotz: 3
+  mx: 1
+  my: 1
+  myRigid: {fileID: 2554131203840179547}
 --- !u!50 &2554131203840179547
 Rigidbody2D:
   serializedVersion: 5
@@ -168,4 +173,4 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 2.0299997
+  m_Radius: 1

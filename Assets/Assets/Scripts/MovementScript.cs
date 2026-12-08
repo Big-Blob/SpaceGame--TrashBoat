@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class MoveShip : MonoBehaviour
 {
@@ -11,31 +12,34 @@ public class MoveShip : MonoBehaviour
 
     public KeyCode down;
 
-    public KeyCode fire;
+    public KeyCode Fire;
 
-    public GameObject Bullet;
+    public ProjectileBehaviour ProjectilePrefab;
+    public Transform LaunchOffset;
 
+    public float lastFired = 0f;
 
+    public float fireRate = 1f;
 
     public float moveSpeed = 2.5f;
 
     public float rotationSpeed = 70f;
 
-    public float reverseSpeed = -1.5f;
+    public float reverseSpeed = -0.5f;
+
 
 
     public Rigidbody2D myRigid;
 
     public ParticleSystem myPart;
 
-    public float lastFired;
+
 
     void Start()
     {
 
         myPart = GameObject.Find("FTLEngine").GetComponent<ParticleSystem>();
 
-        // Get the Rigidbody2D component attached to this GameObject         
 
         myRigid = this.GetComponent<Rigidbody2D>();
 
@@ -43,77 +47,58 @@ public class MoveShip : MonoBehaviour
 
 
 
-    // Next, we change our Update method so it is no longer performing a translate     
+
 
     void Update()
-        {
-            GameObject tmpBullet;
+    {
+
         if (Input.GetKey(left))
 
         {
-
             this.transform.Rotate(new Vector3(0f, 0f, 50f) * Time.deltaTime);
-
         }
+
         if (Input.GetKey(right))
         {
             this.transform.Rotate(new Vector3(0f, 0f, -50f) * Time.deltaTime);
-
         }
 
         if (Input.GetKey(down))
         {
             myRigid.AddForce(this.transform.up * reverseSpeed);
         }
-    
 
-
-            if (Input.GetKey(fire))
+        if (Input.GetKey(Fire))
         {
-
-           if (Time.time > lastFired + 1)
-
+            if(Time.time >= lastFired + fireRate)
             {
-
-               Debug.Log("fired");
-
-               tmpBullet = Instantiate(
-
-                   Bullet,
-
-                   this.transform.position + (this.transform.up * 1.5f),
-
-                   this.transform.rotation
-
-               );
+                Instantiate(ProjectilePrefab, LaunchOffset.position, transform.rotation);
 
                 lastFired = Time.time;
-
             }
-
-
-
         }
 
-    }
-
-    // Finally, we add a FixedUpdate method that applies the force that we want when we press our Up key 
-
-    void FixedUpdate()
-{
-    if (Input.GetKey(up))
-    {
+        
+        
+       if (Input.GetKey(up))
+       {
         if (!myPart.isPlaying)
 
-            myPart.Play();
+        myPart.Play();
 
         myRigid.AddForce(this.transform.up * moveSpeed);
-    }
+       }
 
-    else
-    {
-        if (myPart.isPlaying)
-            myPart.Stop();
+            else
+            {
+                if (myPart.isPlaying)
+                    myPart.Stop();
+            }
+        
     }
-  }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Asteroid"))
+            Destroy(gameObject);
+    }
 }
